@@ -26,6 +26,16 @@ x25519-dalek = { version = "2", features = ["static_secrets"] }
 mesh-e2ee = { package = "mesh-foundation-e2ee", version = "=0.1.0-alpha.3" }
 mesh-mailbox = { package = "mesh-foundation-mailbox", version = "=0.1.0-alpha.3" }
 
+# Dev debug-info: line tables only. Keeps panic backtraces and line numbers;
+# strips local variable DWARF. Reduces debug/incremental and deps by ~40–60%.
+# To temporarily restore full symbols: CARGO_PROFILE_DEV_DEBUG=2 cargo build
+[profile.dev]
+debug = "line-tables-only"
+
+# Third-party dependencies: no debug symbols at all.
+[profile.dev.package."*"]
+debug = false
+
 [workspace]
 
 [target.'cfg(target_os = "macos")'.dependencies]
